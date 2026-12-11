@@ -1,5 +1,5 @@
 // Usage: node render.js spec.json outDir
-// spec: {topic, avatar:"path", slides:[{photo:"local path", headline, highlight?, text?, author?, quote?}] x7}
+// spec: {topic, avatar:"path", story?:true (storytelling: lime bar instead of 01-05 numbers), slides:[{photo:"local path", headline, highlight?, text?, author?, quote?}] x7}
 // Assets must be local files (download with curl first). Output: outDir/slide1.jpg..slide7.jpg (1080x1350)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -52,7 +52,7 @@ function slide(s, i) {
     body = `<div class="bar"></div><div class="h2">${esc(a)}${b.length?`<br><span class="lime">${esc(b.join(' '))}</span>`:''}</div>${s.text?`<div class="tx">${esc(s.text)}</div>`:''}<div class="btn">${bookmark}<span>Saqlab qo'ying</span></div>`;
     bot = `<span>Do'stingizga yuboring</span>`;
   } else {
-    const num = `<div class="num">${String(n-1).padStart(2,'0')}</div>`;
+    const num = spec.story ? `<div class="bar"></div>` : `<div class="num">${String(n-1).padStart(2,'0')}</div>`;
     body = s.author ? `${num}<div class="q">${esc(s.headline)}</div><div class="au">${esc(s.author)}</div>`
                     : `${num}<div class="h2">${hl(s.headline, s.highlight)}</div>${s.text?`<div class="tx">${esc(s.text)}</div>`:''}`;
     bot = arrow;
