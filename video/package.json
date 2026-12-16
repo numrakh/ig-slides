@@ -1,0 +1,13 @@
+{
+  "name": "ig-slides-video",
+  "private": true,
+  "description": "Animations and short vertical videos for @raxmatulloh_numonov, rendered from HTML scenes.",
+  "scripts": {
+    "codex": "codex",
+    "render": "node render.js"
+  },
+  "devDependencies": {
+    "@openai/codex": "^0.178.0",
+    "playwright": "1.63.0"
+  }
+}
